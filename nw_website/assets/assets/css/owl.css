@@ -1,0 +1,681 @@
+/**
+ * Owl Carousel v2.3.4
+ * Copyright 2013-2018 David Deutsch
+ * Licensed under: SEE LICENSE IN https://github.com/OwlCarousel2/OwlCarousel2/blob/master/LICENSE
+ */
+/*
+ *  Owl Carousel - Core
+ */
+.owl-carousel {
+  display: none;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+  /* position relative and z-index fix webkit rendering fonts issue */
+  position: relative;
+  z-index: 1; }
+  .owl-carousel .owl-stage {
+    position: relative;
+    -ms-touch-action: pan-Y;
+    touch-action: manipulation;
+    -moz-backface-visibility: hidden;
+    /* fix firefox animation glitch */ }
+  .owl-carousel .owl-stage:after {
+    content: ".";
+    display: block;
+    clear: both;
+    visibility: hidden;
+    line-height: 0;
+    height: 0; }
+  .owl-carousel .owl-stage-outer {
+    position: relative;
+    overflow: hidden;
+    /* fix for flashing background */
+    -webkit-transform: translate3d(0px, 0px, 0px); }
+  .owl-carousel .owl-wrapper,
+  .owl-carousel .owl-item {
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    -ms-backface-visibility: hidden;
+    -webkit-transform: translate3d(0, 0, 0);
+    -moz-transform: translate3d(0, 0, 0);
+    -ms-transform: translate3d(0, 0, 0); }
+  .owl-carousel .owl-item {
+    position: relative;
+    min-height: 1px;
+    float: left;
+    -webkit-backface-visibility: hidden;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none; }
+  .owl-carousel .owl-item img {
+    display: block;
+    width: 100%; }
+  .owl-carousel .owl-nav.disabled,
+  .owl-carousel .owl-dots.disabled {
+    display: none; }
+  .owl-carousel .owl-nav .owl-prev,
+  .owl-carousel .owl-nav .owl-next,
+  .owl-carousel .owl-dot {
+    cursor: pointer;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none; }
+  .owl-carousel .owl-nav button.owl-prev,
+  .owl-carousel .owl-nav button.owl-next,
+  .owl-carousel button.owl-dot {
+    background: none;
+    color: inherit;
+    border: none;
+    padding: 0 !important;
+    font: inherit; }
+  .owl-carousel.owl-loaded {
+    display: block; }
+  .owl-carousel.owl-loading {
+    opacity: 0;
+    display: block; }
+  .owl-carousel.owl-hidden {
+    opacity: 0; }
+  .owl-carousel.owl-refresh .owl-item {
+    visibility: hidden; }
+  .owl-carousel.owl-drag .owl-item {
+    -ms-touch-action: pan-y;
+        touch-action: pan-y;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none; }
+  .owl-carousel.owl-grab {
+    cursor: move;
+    cursor: grab; }
+  .owl-carousel.owl-rtl {
+    direction: rtl; }
+  .owl-carousel.owl-rtl .owl-item {
+    float: right; }
+
+/* No Js */
+.no-js .owl-carousel {
+  display: block; }
+
+/*
+ *  Owl Carousel - Animate Plugin
+ */
+.owl-carousel .animated {
+  animation-duration: 1000ms;
+  animation-fill-mode: both; }
+
+.owl-carousel .owl-animated-in {
+  z-index: 0; }
+
+.owl-carousel .owl-animated-out {
+  z-index: 1; }
+
+.owl-carousel .fadeOut {
+  animation-name: fadeOut; }
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1; }
+  100% {
+    opacity: 0; } }
+
+/*
+ * 	Owl Carousel - Auto Height Plugin
+ */
+.owl-height {
+  transition: height 500ms ease-in-out; }
+
+/*
+ * 	Owl Carousel - Lazy Load Plugin
+ */
+.owl-carousel .owl-item {
+  /**
+			This is introduced due to a bug in IE11 where lazy loading combined with autoheight plugin causes a wrong
+			calculation of the height of the owl-item that breaks page layouts
+		 */ }
+  .owl-carousel .owl-item .owl-lazy {
+    opacity: 0;
+    transition: opacity 400ms ease; }
+  .owl-carousel .owl-item .owl-lazy[src^=""], .owl-carousel .owl-item .owl-lazy:not([src]) {
+    max-height: 0; }
+  .owl-carousel .owl-item img.owl-lazy {
+    transform-style: preserve-3d; }
+
+/*
+ * 	Owl Carousel - Video Plugin
+ */
+.owl-carousel .owl-video-wrapper {
+  position: relative;
+  height: 100%;
+  background: #000; }
+
+.owl-carousel .owl-video-play-icon {
+  position: absolute;
+  height: 80px;
+  width: 80px;
+  left: 50%;
+  top: 50%;
+  margin-left: -40px;
+  margin-top: -40px;
+  background: url("owl.video.play.png") no-repeat;
+  cursor: pointer;
+  z-index: 1;
+  -webkit-backface-visibility: hidden;
+  transition: transform 100ms ease; }
+
+.owl-carousel .owl-video-play-icon:hover {
+  -ms-transform: scale(1.3, 1.3);
+      transform: scale(1.3, 1.3); }
+
+.owl-carousel .owl-video-playing .owl-video-tn,
+.owl-carousel .owl-video-playing .owl-video-play-icon {
+  display: none; }
+
+.owl-carousel .owl-video-tn {
+  opacity: 0;
+  height: 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  transition: opacity 400ms ease; }
+
+.owl-carousel .owl-video-frame {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  width: 100%; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* ---------------------------------------------------------------- my css----------------------------------------------------------------- */
+
+.image-gallery {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.image-gallery img {
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+/* Hover effect */
+.image-gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* Alternate up-down style */
+.image-gallery img:nth-child(even) {
+  margin-top: 40px; /* Push even images down */
+}
+
+@media (max-width: 768px) {
+  .image-gallery img {
+    width: 45%;   /* tablet screen pe 2 image ek row me */
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .image-gallery img {
+    width: 100%;  /* mobile me 1 image full width */
+  }
+}
+
+.count-digit::after {
+  content: "+";
+  font-weight: bold;
+  margin-left: 2px;
+}
+
+
+
+/* ------------------------------- */
+
+
+
+body {
+  font-family: 'Times New Roman', serif;
+  background: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+.jewelry-collection {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.jewelry-collection h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.images-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.main-image img {
+  width: 500px;
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+.side-images {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.side-images img {
+  width: 250px;
+  max-width: 100%;
+  border-radius: 10px;
+}
+/* ----------------- */
+.bespoke-section {
+  background-color: #000;
+  color: #fff;
+  padding: 80px 20px;
+}
+
+.bespoke-section h2 {
+  font-size: 42px;
+  font-family: 'Times New Roman', serif;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.bespoke-section p {
+  font-size: 16px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.btn-custom {
+  display: inline-block;
+  background-color: #ff3366;
+  color: #fff;
+  padding: 12px 28px;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.btn-custom:hover {
+  background-color: #e62e5c;
+}
+
+.ring-img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* -------------------------- */
+
+.special-services {
+  background-color: #f5f6f7;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.special-services .section-title {
+  font-size: 28px;
+  font-family: 'Times New Roman', serif;
+  margin-bottom: 10px;
+}
+
+.special-services .divider {
+  width: 60px;
+  height: 3px;
+  background-color: #ff3366;
+  margin: 10px auto 40px;
+  position: relative;
+}
+
+.special-services .divider::before,
+.special-services .divider::after {
+  content: "◆";
+  color: #ff3366;
+  position: absolute;
+  top: -10px;
+}
+
+.special-services .divider::before {
+  left: -15px;
+}
+
+.special-services .divider::after {
+  right: -15px;
+}
+
+.service-card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.service-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.service-card h5 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+}
+/* -------------- */
+
+
+/* Contact Section */
+.contact-section {
+  background: #101010;
+  padding: 80px 0;
+}
+
+.contact-container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.contact-form {
+  background: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 20px rgba(0,0,0,0.05);
+  flex: 1;
+}
+
+.contact-form h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.contact-form p {
+  color: #555;
+  font-size: 15px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #e91e63;
+}
+
+.contact-form button {
+  background: #e91e63;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #c2185b;
+}
+
+.contact-image {
+  flex: 1;
+  text-align: center;
+}
+
+.contact-image img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+/* ------------------------ */
+
+.library-gallery img {
+  width: 100%;
+  height: 220px;       /* fixed height */
+  object-fit: cover;   /* crop & fit properly */
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+
+/* ............................. */
+
+
+/* Facility Cards */
+.facility-card {
+  border-radius: 12px;
+  background: #fff;
+  color: #000;
+  text-align: center;
+  padding: 30px 20px;
+  transition: all 0.4s ease-in-out;
+  height: 200px; /* thoda chhota fix height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.facility-card i {
+  font-size: 2.2rem;
+  color: #000; /* default black */
+  transition: all 0.4s ease-in-out;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.facility-card h5,
+.facility-card p {
+  color: #000;
+  transition: all 0.4s ease-in-out;
+      font-weight: bold;
+}
+
+/* Hover Effects */
+.facility-card:hover {
+  transform: translateY(-6px);
+  color: #fff;
+}
+
+/* Different hover background colors for each card */
+.facility-card:nth-child(1):hover { background: #1a4c54; } /* Blue */
+.facility-card:nth-child(2):hover { background: #28a745; } /* Green */
+.facility-card:nth-child(3):hover { background: #ffc107; } /* Yellow */
+.facility-card:nth-child(4):hover { background: #052429; } /* Teal */
+.facility-card:nth-child(5):hover { background: #6f42c1; } /* Purple */
+.facility-card:nth-child(6):hover { background: #20c997; } /* Mint */
+.facility-card:nth-child(7):hover { background: #dc3545; } /* Red */
+.facility-card:nth-child(8):hover { background: #343a40; } /* Dark */
+.facility-card:nth-child(9):hover { background: #fd7e14; } /* Orange */
+
+/* Change text + icon to white on hover */
+.facility-card:hover i,
+.facility-card:hover h5,
+.facility-card:hover p {
+  color: #fff !important;
+}
+
+/* -------------------------------------------- */
+
+
+ body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: url('https://picsum.photos/1200/800?blur=3') no-repeat center center/cover;
+    }
+
+    .timetable-container {
+      background: white;
+      max-width: 900px;
+      margin: 50px auto;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #0d373f;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+    }
+
+    thead th {
+      background: #1a4c54;
+      color: rgb(243, 242, 242);
+      padding: 15px;
+      text-align: center;
+      border-radius: 10px 10px 0 0;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    tbody tr {
+      background: #e8f0f2;
+      color: #fff;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    tbody tr:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    tbody td {
+    padding: 15px;
+    border: 1px solid white;
+    font-size: 16px;
+    color: black;
+    background-color: #cbe6eb;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* ------------------------------------- */
+
+    .jewellery-page {
+  padding: 40px 20px;
+  background: #fff;
+}
+
+.filter-sidebar {
+  border-right: 1px solid #ddd;
+  padding-right: 20px;
+}
+
+.filter-box {
+  margin-bottom: 25px;
+}
+
+.filter-box h6 {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #052429;
+}
+
+.filter-box ul li {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #333;
+  cursor: pointer;
+}
+
+.filter-box ul li input {
+  margin-right: 8px;
+}
+
+.product-card {
+  border: 1px solid #eee;
+  padding: 15px;
+  text-align: center;
+  background: #fff;
+  transition: all 0.3s ease-in-out;
+}
+
+.product-card img {
+  height: 220px;
+  object-fit: contain;
+  width: 100%;
+}
+
+.product-card h6 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+  color: #052429;
+}
+
+.product-card .price {
+  font-weight: bold;
+  color: #000;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transform: translateY(-5px);
+}
